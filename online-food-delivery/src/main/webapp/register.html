@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New User Registration - FoodFast</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+    body{
+      font-family:Arial, sans-serif;
+      background:#f6f6f6;
+    }
+
+    /* NAVBAR (same as other pages) */
+    .navbar{
+      width:100%;
+      background:#ffffff;
+      padding:15px 40px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 2px 6px rgba(0,0,0,0.1);
+      position:sticky;
+      top:0;
+      z-index:10;
+    }
+    .navbar .logo{
+      font-size:26px;
+      font-weight:700;
+      color:#fc8019;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:25px;
+      font-size:16px;
+    }
+    .nav-links a{
+      text-decoration:none;
+      color:#333;
+    }
+    .nav-btn{
+      background:#fc8019;
+      padding:8px 16px;
+      border-radius:6px;
+      color:white;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    /* CONTAINER */
+    .container{
+      width:90%;
+      max-width:1100px;
+      margin:auto;
+      padding:40px 0;
+    }
+
+    /* CENTER REGISTRATION CARD */
+    .reg-wrapper{
+      min-height:calc(100vh - 80px);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .reg-card{
+      width:100%;
+      max-width:450px;
+      background:#fff;
+      border-radius:12px;
+      padding:30px 25px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+      background: linear-gradient(
+        90deg,
+        rgb(235, 200, 24) 0%,
+        rgb(248, 223, 35) 50%,
+        rgb(243, 239, 31) 100%
+      );
+      border:3px solid rgb(214, 132, 87);
+    }
+    .reg-card h2{
+      text-align:center;
+      margin-bottom:20px;
+      color:rgb(46, 78, 93);
+    }
+    .form-group{
+      margin-bottom:15px;
+    }
+    label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:600;
+      color:#141414;
+      font-size:15px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"]{
+      width:100%;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid #ccc;
+      background:#fff;
+      color:#1c1e1f;
+      font-size:14px;
+    }
+    ::placeholder{
+      color:#333;
+    }
+
+    .role-group{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-top:5px;
+      font-size:14px;
+    }
+    .role-group label{
+      margin:0;
+      font-weight:500;
+    }
+
+    .reg-btn{
+      width:100%;
+      margin-top:10px;
+      padding:8px 0;
+      font-weight:bold;
+      background:rgb(39, 138, 252);
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .login-link{
+      margin-top:15px;
+      text-align:center;
+      font-size:14px;
+      color:#555;
+    }
+    .login-link a{
+      color:#fc8019;
+      text-decoration:none;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">FoodFast</div>
+    <div class="nav-links">
+      <a href="welcome">Home</a>
+
+      <a href="#">Offers</a>
+      <a href="#">Help</a>
+      <button class="nav-btn">Sign In</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="reg-wrapper">
+      <div class="reg-card">
+        <h2>New User Registration</h2>
+
+        <!-- REGISTRATION FORM -->
+        <!-- change method to POST if your servlet expects POST -->
+        <form action="callingRegisterServLet" method="post">
+          
+          <div class="form-group">
+            <label for="name">User Name</label>
+            <input type="text" id="name" name="name" required placeholder="ex: abhi">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="ex: hello@gmail.com">
+          </div>
+
+          <div class="form-group">
+            <label for="number">Mobile Number</label>
+            <input
+              type="tel"
+              id="number"
+              name="number"
+              required
+              placeholder="+91 6578941237">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              placeholder="min 8 characters">
+          </div>
+
+          <div class="form-group">
+            <label for="repassword">Re-password</label>
+            <input
+              type="password"
+              id="repassword"
+              required
+              placeholder="min 8 characters">
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address</label>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label>Role</label>
+            <div class="role-group">
+              <label>
+                <input type="radio" name="role" value="customer" required>
+                Customer
+              </label>
+              <label>
+                <input type="radio" name="role" value="restaurantAdim">
+                RestaurantAdmin
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="reg" class="reg-btn">Registration</button>
+        </form>
+
+        <p class="login-link">
+          Already have an account?
+          <a href="Login.html">Go to Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
